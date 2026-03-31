@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  ubuntu-victim:
+    build:
+      context: .
+      dockerfile: Ubuntu.Dockerfile
+    container_name: ubuntu-victim
+    networks:
+      - mythic-lab-network
+
+  # Note: Running Windows containers alongside Linux containers natively on Docker Desktop
+  # can be tricky. It often requires switching Docker daemon modes.
+  windows-victim:
+    build:
+      context: .
+      dockerfile: Windows.Dockerfile
+    container_name: windows-victim
+    networks:
+      - mythic-lab-network
+
+networks:
+  mythic-lab-network:
+    driver: bridge
