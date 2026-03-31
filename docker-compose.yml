@@ -9,15 +9,18 @@ services:
     networks:
       - mythic-lab-network
 
-  # Note: Running Windows containers alongside Linux containers natively on Docker Desktop
-  # can be tricky. It often requires switching Docker daemon modes.
-  windows-victim:
-    build:
-      context: .
-      dockerfile: Windows.Dockerfile
-    container_name: windows-victim
-    networks:
-      - mythic-lab-network
+  # CRITICAL LINUX NOTE: You cannot natively run a Windows Docker container on a Linux host kernel.
+  # If you are deploying this lab to a Linux remote server, leave this commented out.
+  # If you need a Windows victim, you will need to run the Windows payload on a separate 
+  # Windows Desktop/Server VM within the same network.
+  #
+  # windows-victim:
+  #   build:
+  #     context: .
+  #     dockerfile: Windows.Dockerfile
+  #   container_name: windows-victim
+  #   networks:
+  #     - mythic-lab-network
 
 networks:
   mythic-lab-network:
